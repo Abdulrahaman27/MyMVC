@@ -5,7 +5,7 @@ class Controller {
             $$key = $value;
         }
 
-        require_once(__DIR__ . '/../views/' . $view . '.php');
+        require_once(__DIR__ . '/../view/' . $view . '.php');
     }
 }
 

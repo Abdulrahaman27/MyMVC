@@ -11,8 +11,10 @@ require_once(__DIR__ . '/controller/' . $controllerName . '.php');
 
 $controller = new $controllerName();
 
+$params = array_slice($url, 2);
+
 if(method_exists($controller, $methodName)){
-    $controller->$methodName();
+    call_user_func_array([$controller, $methodName], $params);
 } else {
     echo "Method not found";
 }

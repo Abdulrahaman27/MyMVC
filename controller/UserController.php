@@ -13,5 +13,14 @@ class UserController extends Controller {
         $users = $this->userModel->getUsers();
         $this->loadView('users', ['users' => $users]);
     }
+    public function show($id)
+    {
+        $user = $this->userModel->getUserById($id);
+        if ($user) {
+            $this->loadView('single_user', ['user' => $user]);
+        } else {
+            echo "User not found";
+        }
+    }
 }
 ?>
